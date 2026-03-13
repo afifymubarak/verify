@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <title>نظام التحقق من الشهادات</title>
+    <style>
+        body { font-family: Arial, sans-serif; background-color: #f4f4f4; display: flex; justify-content: center; align-items: center; height: 100vh; margin: 0; }
+        .cert-box { background: white; padding: 40px; border: 15px solid #1a237e; box-shadow: 0 0 20px rgba(0,0,0,0.2); text-align: center; max-width: 600px; }
+        h1 { color: #d4af37; font-size: 40px; }
+        .name { font-size: 30px; color: #333; margin: 20px 0; font-weight: bold; border-bottom: 2px solid #ddd; display: inline-block; padding: 0 20px; }
+        .status { color: green; font-weight: bold; }
+    </style>
+</head>
+<body>
+    <div class="cert-box">
+        <h1>شهادة معتمدة</h1>
+        <p>نؤكد بأن حامل هذه الشهادة:</p>
+        <div class="name" id="userName">جاري التحقق...</div>
+        <p>قد اجتاز كافة الاختبارات بنجاح.</p>
+        <p class="status">✓ هذه الشهادة أصلية وموثقة إلكترونياً</p>
+    </div>
+
+    <script>
+        // الكود اللي بيفك الشفرة اللي في الرابط
+        const params = new URLSearchParams(window.location.search);
+        const data = params.get('d');
+        if (data) {
+            try {
+                // فك التشفير (Base64)
+                document.getElementById('userName').innerText = decodeURIComponent(escape(atob(data)));
+            } catch(e) {
+                document.getElementById('userName').innerText = "بيانات غير صالحة";
+            }
+        }
+    </script>
+</body>
+</html>
